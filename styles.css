@@ -1,0 +1,365 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", serif;
+}
+body {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  background: #f5f5f5;
+}
+.card {
+  width: 320px;
+  height: 450px;
+  background: lightgrey;
+  border-radius: 10px;
+}
+
+.card .one {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 320px;
+  height: 450px;
+  z-index: 10;
+  position: absolute;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  backdrop-filter: blur(8.5px);
+  -webkit-backdrop-filter: blur(8.5px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.card .one .title {
+  width: 120px;
+  border: 1px solid rgba(180, 177, 177, 0.308);
+  display: block;
+  margin: 20px auto;
+  text-align: center;
+  font-size: 16px;
+  border-radius: 12px;
+  font-family: Roboto, sans-serif;
+  color: rgba(102, 100, 100, 0.911);
+  padding: 3px;
+}
+
+.card .one .music {
+  z-index: 11;
+  width: 140px;
+  height: 140px;
+  background-image: url("menggay.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border-radius: 15px;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+/* Spotify music card made by: csozi | Website: www.csozi.hu*/
+
+.card-new {
+  position: relative;
+  width: 250px;
+  height: 120px;
+  border-radius: 10px;
+  padding: 10 20px;
+}
+
+.top {
+  margin-left: 10px;
+  position: relative;
+  width: 100%;
+  display: flex;
+  gap: 20px;
+}
+.texts {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.pfp {
+  position: relative;
+  top: 5px;
+  left: 5px;
+  height: 30px;
+  width: 30px;
+  background-color: #252525;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.title-1 {
+  color: rgb(71, 71, 71);
+  font-size: 18px;
+  font-weight: bolder;
+}
+
+.title-2 {
+  color: rgb(58, 58, 58);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.time {
+  width: 90%;
+  background-color: #5e5e5e;
+  height: 6px;
+  border-radius: 3px;
+  position: absolute;
+  left: 5%;
+  bottom: 22px;
+}
+
+.elapsed {
+  width: 0%;
+  background-color: #dd6bff;
+  height: 100%;
+  border-radius: 3px;
+}
+
+.controls {
+  color: rgb(0, 0, 0);
+  display: flex;
+  position: absolute;
+  gap: 5px;
+  bottom: 30px;
+  left: 0;
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 5px;
+}
+
+.volume {
+  height: 100%;
+  width: 48px;
+}
+
+.air {
+  height: 100%;
+  width: 48px;
+}
+
+.controls svg {
+  cursor: pointer;
+  transition: 0.1s;
+}
+
+.controls svg:hover {
+  color: #e032f7;
+}
+
+.volume {
+  opacity: 0;
+  position: relative;
+  transition: 0.2s;
+}
+
+.volume .slider {
+  height: 4px;
+  background-color: #5e5e5e;
+  width: 80%;
+  border-radius: 2px;
+  margin-top: 8px;
+  margin-left: 10%;
+}
+
+.volume .slider .green {
+  background-color: #e042ff;
+  height: 100%;
+  width: 80%;
+  border-radius: 3px;
+}
+
+.volume .circle {
+  background-color: white;
+  height: 6px;
+  width: 6px;
+  border-radius: 3px;
+  position: absolute;
+  right: 20%;
+  top: 60%;
+}
+
+.volume_button:hover ~ .volume {
+  opacity: 1;
+}
+
+.timetext {
+  color: rgb(0, 0, 0);
+  font-size: 8px;
+  position: absolute;
+}
+
+.time_now {
+  bottom: 11px;
+  left: 10px;
+}
+
+.time_full {
+  bottom: 11px;
+  right: 10px;
+}
+
+.playing {
+  display: flex;
+  position: relative;
+  justify-content: center;
+  gap: 1px;
+  width: 30px;
+  height: 20px;
+}
+
+.greenline {
+  background-color: #de5aff;
+  height: 20px;
+  width: 2px;
+  position: relative;
+  transform-origin: bottom;
+}
+
+.line-1 {
+  animation: infinite playing 1s ease-in-out;
+  animation-delay: 0.2s;
+}
+
+.line-2 {
+  animation: infinite playing 1s ease-in-out;
+  animation-delay: 0.5s;
+}
+
+.line-3 {
+  animation: infinite playing 1s ease-in-out;
+  animation-delay: 0.6s;
+}
+
+.line-4 {
+  animation: infinite playing 1s ease-in-out;
+  animation-delay: 0s;
+}
+
+.line-5 {
+  animation: infinite playing 3s ease-in-out;
+  animation-delay: 0.5s;
+}
+
+@keyframes playing {
+  0% {
+    transform: scaleY(0.1);
+  }
+
+  33% {
+    transform: scaleY(0.6);
+  }
+
+  66% {
+    transform: scaleY(0.9);
+  }
+
+  100% {
+    transform: scaleY(0.1);
+  }
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 20px;
+  gap: 40px;
+  svg {
+    cursor: pointer;
+
+    path {
+      font-weight: bold;
+    }
+  }
+}
+.card .two {
+  width: 100px;
+  height: 100px;
+  background-color: rgb(196, 4, 255);
+  filter: drop-shadow(0 0 10px rgb(131, 25, 163));
+  border-radius: 50%;
+  position: relative;
+  top: 50px;
+  left: 40px;
+  animation: one 5s infinite;
+}
+
+.card .three {
+  width: 100px;
+  height: 100px;
+  background-color: rgb(29, 209, 149);
+  filter: drop-shadow(0 0 10px rgb(29, 209, 149));
+  border-radius: 50%;
+  position: relative;
+  top: 150px;
+  left: 150px;
+  animation: two 5s infinite;
+}
+
+@keyframes one {
+  0% {
+    top: 50px;
+    left: 40px;
+  }
+  20% {
+    top: 70px;
+    left: 60px;
+  }
+  40% {
+    top: 100px;
+    left: 90px;
+  }
+  50% {
+    top: 80px;
+    left: 60px;
+  }
+  60% {
+    top: 55px;
+    left: 110px;
+  }
+  80% {
+    top: 90px;
+    left: 90px;
+  }
+  100% {
+    top: 50px;
+    left: 40px;
+  }
+}
+
+@keyframes two {
+  0% {
+    top: 150px;
+    left: 150px;
+  }
+  20% {
+    top: 110px;
+    left: 60px;
+  }
+  40% {
+    top: 120px;
+    left: 40px;
+  }
+  50% {
+    top: 140px;
+    left: 50px;
+  }
+  60% {
+    top: 95px;
+    left: 150px;
+  }
+  80% {
+    top: 130px;
+    left: 120px;
+  }
+  100% {
+    top: 150px;
+    left: 150px;
+  }
+}
